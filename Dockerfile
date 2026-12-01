@@ -20,31 +20,21 @@ RUN bash <<'END_RUN'
 set -e
 
 deps=(
-    cmake=3.31.6-2
-    g++=4:14.2.0-1
-    python3=3.13.5-1
-    qt6-base-dev=6.8.2+dfsg-9+deb13u2
-    libkf6archive-dev=6.13.0-2
-    liblua5.3-dev=5.3.6-2+b4
-    libsqlite3-dev=3.46.1-7+deb13u2
-    gettext=0.23.1-2
-    zlib1g-dev=1:1.3.dfsg+really1.3.1-1+b1
+    cmake
+    g++
+    python3
+    qt6-base-dev
+    libkf6archive-dev
+    liblua5.3-dev
+    libsqlite3-dev
+    gettext
+    zlib1g-dev
+    ninja-build
 )
-case "$(uname -m)" in
-  aarch64|arm64)
-    deps+=(
-      ninja-build=1.12.1-1+b1
-    ) ;;
-  x86_64|amd64)
-    deps+=( 
-      ninja-build=1.12.1-1
-    ) ;;
-  *) echo "Unsupported arch: $(uname -m)" >&2; exit 1 ;; \
-esac
 if [[ "$BUILD_TYPE" == "Debug" ]]; then
   deps+=(
-      libunwind-dev=1.8.1-0.1
-      libdw-dev=0.192-4
+      libunwind-dev
+      libdw-dev
   )
 fi
 apt-get update && apt-get install -y --no-install-recommends "${deps[@]}"
@@ -82,23 +72,23 @@ COPY --from=builder /usr/share/freeciv21 /usr/share/freeciv21
 RUN bash <<'END_RUN'
 set -e
 deps=(
-    libqt6gui6=6.8.2+dfsg-9+deb13u2
-    libkf6archive6=6.13.0-2
-    liblua5.3-0=5.3.6-2+b4
-    libreadline8t64=8.2-6
-    libqt6network6=6.8.2+dfsg-9+deb13u2
-    luarocks=3.8.0+dfsg1-1
-    lua5.3=5.3.6-2+b4
-    liblua5.3-dev=5.3.6-2+b4
-    libsqlite3-dev=3.46.1-7+deb13u1
-    libpq-dev=17.11-0+deb13u1
-    build-essential=12.12
-    pkg-config=1.8.1-4
+    libqt6gui6
+    libkf6archive6
+    liblua5.3-0
+    libreadline8t64
+    libqt6network6
+    luarocks
+    lua5.3
+    liblua5.3-dev
+    libsqlite3-dev
+    libpq-dev
+    build-essential
+    pkg-config
 )
 if [[ "$BUILD_TYPE" == "Debug" ]]; then
   deps+=(
-      libdw-dev=0.192-4
-      gdb=16.3-1
+      libdw-dev
+      gdb
   )
 fi
 apt-get update && apt-get install -y --no-install-recommends "${deps[@]}"
