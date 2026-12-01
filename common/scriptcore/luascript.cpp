@@ -185,14 +185,23 @@ static void luascript_exec_check(lua_State *L, lua_Debug *ar)
 }
 
 /**
-   Setup function execution guard
+ * Store clock timestamp in the registry
+ */
+void luascript_exec_clock_reset(lua_State *L)
+{
+#if LUASCRIPT_CHECKINTERVAL
+  lua_pushnumber(L, clock());
+  lua_setfield(L, LUA_REGISTRYINDEX, "freeciv_exec_clock");
+#endif
+}
+
+/**
+ * Setup function execution guard
  */
 static void luascript_hook_start(lua_State *L)
 {
 #if LUASCRIPT_CHECKINTERVAL
-  // Store clock timestamp in the registry
-  lua_pushnumber(L, clock());
-  lua_setfield(L, LUA_REGISTRYINDEX, "freeciv_exec_clock");
+  luascript_exec_clock_reset(L);
   lua_sethook(L, luascript_exec_check, LUA_MASKCOUNT,
               LUASCRIPT_CHECKINTERVAL);
 #endif

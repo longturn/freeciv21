@@ -48,6 +48,18 @@ function server.civilization_score(player) end
 --- @return boolean played True, if it played.
 function server.play_music(player, tag) end
 
+--- Send a progress report on longer-running tasks so that the script does not
+--- get timed out after 5 seconds.
+---
+--- .. note::
+---    While a script is running a long task, clients will be unable to take
+---    any other actions, so this is best reserved for situations where
+---    processing time is expected, such as Turn Change or map generation.
+---
+--- @param done Number The number of steps completed.
+--- @param total Number The total number of steps in the task.
+function server.script_execution_progress(done, total) end
+
 --- The server settings module is for querying and modifying server settings.
 ---
 --- !doctype table
