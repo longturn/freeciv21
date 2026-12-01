@@ -52,6 +52,8 @@ struct fc_lua {
   QVector<QString> *signal_names;
 };
 
+void luascript_exec_clock_reset(lua_State *L);
+
 // Error functions for lua scripts.
 int luascript_error(lua_State *L, const char *format, ...)
     fc__attribute((__format__(__printf__, 2, 3)));

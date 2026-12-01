@@ -35,3 +35,5 @@ const char *api_server_setting_get(lua_State *L, const char *sett_name);
 bool api_play_music(lua_State *L, Player *pplayer, const char *tag);
 
 sol::object api_server_require(sol::this_state state, const char *file_path);
+
+void api_server_script_execution_progress(lua_State *L, int done, int total);

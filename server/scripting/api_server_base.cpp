@@ -158,3 +158,19 @@ sol::object api_server_require(sol::this_state s, const char *file_path)
   return sol::state_view(s).require_file(relative_path.toStdString(),
                                          absolute_path.toStdString(), false);
 }
+
+/**
+ * Update clients on the progress of the current script. This resets the
+ * script execution timeout allowing it to run longer.
+ */
+void api_server_script_execution_progress(lua_State *L, int done, int total)
+{
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG(L, done >= 0, 2,
+                      "The number of tasks done cannot be negative");
+  LUASCRIPT_CHECK_ARG(
+      L, total >= done, 3,
+      "The total number of tasks cannot be less than the amount done");
+  // TODO: Send progress report to connected clients
+  luascript_exec_clock_reset(L);
+}
