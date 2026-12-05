@@ -1050,6 +1050,31 @@ int api_methods_tile_sq_distance(lua_State *L, Tile *ptile1, Tile *ptile2)
 }
 
 /**
+   Return real distance between two tiles.
+ */
+int api_methods_tile_real_distance(lua_State *L, Tile *ptile1, Tile *ptile2)
+{
+  LUASCRIPT_CHECK_STATE(L, 0);
+  LUASCRIPT_CHECK_SELF(L, ptile1, 0);
+  LUASCRIPT_CHECK_ARG_NIL(L, ptile2, 3, Tile, 0);
+
+  return real_map_distance(ptile1, ptile2);
+}
+
+/**
+   Return Manhattan distance between two tiles.
+ */
+int api_methods_tile_manhattan_distance(lua_State *L, Tile *ptile1,
+                                        Tile *ptile2)
+{
+  LUASCRIPT_CHECK_STATE(L, 0);
+  LUASCRIPT_CHECK_SELF(L, ptile1, 0);
+  LUASCRIPT_CHECK_ARG_NIL(L, ptile2, 3, Tile, 0);
+
+  return map_distance(ptile1, ptile2);
+}
+
+/**
    Can punit found a city on its tile?
  */
 bool api_methods_unit_city_can_be_built_here(lua_State *L, Unit *punit)

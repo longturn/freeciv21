@@ -142,6 +142,9 @@ const char *api_methods_tile_get_resource(lua_State *L, Tile *ptile);
 bool api_methods_enemy_tile(lua_State *L, Tile *ptile, Player *against);
 int api_methods_tile_num_units(lua_State *L, Tile *ptile);
 int api_methods_tile_sq_distance(lua_State *L, Tile *ptile1, Tile *ptile2);
+int api_methods_tile_real_distance(lua_State *L, Tile *ptile1, Tile *ptile2);
+int api_methods_tile_manhattan_distance(lua_State *L, Tile *ptile1,
+                                        Tile *ptile2);
 int api_methods_private_tile_next_outward_index(lua_State *L, Tile *pstart,
                                                 int tindex, int max_dist);
 Tile *api_methods_private_tile_for_outward_index(lua_State *L, Tile *pstart,
