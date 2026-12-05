@@ -413,6 +413,10 @@ module Tile {
     @ num_units (lua_State *L, Tile *self);
   int api_methods_tile_sq_distance
     @ sq_distance (lua_State *L, Tile *self, Tile *other);
+  int api_methods_tile_real_distance
+    @ real_distance (lua_State *L, Tile *self, Tile *other);
+  int api_methods_tile_manhattan_distance
+    @ manhattan_distance (lua_State *L, Tile *self, Tile *other);
 }
 
 $[

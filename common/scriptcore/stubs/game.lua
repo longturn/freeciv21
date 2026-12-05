@@ -363,6 +363,18 @@ function Tile:num_units() end
 --- @return Number dist The squared distance between these two tiles.
 function Tile:sq_distance(other) end
 
+--- The number of steps to get from this tile to the other tile. Diagonals
+--- count as a single step.
+--- @param other Tile A different tile to check against.
+--- @return Number dist The distance between these two tiles.
+function Tile:real_distance(other) end
+
+--- The number of steps to get from this tile to the other tile. Diagonals
+--- count as two individual steps.
+--- @param other Tile A different tile to check against.
+--- @return Number dist The Manhattan distance between these two tiles.
+function Tile:manhattan_distance(other) end
+
 --- Safe iteration over each :lua:obj:`Unit` on the tile.
 function Tile:units_iterate()
   return safe_iterate_list(private.Tile.unit_list_head(self))
