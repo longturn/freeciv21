@@ -1,34 +1,12 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2022 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
-#include <fc_config.h>
-
-// Qt
-#include <QApplication>
-#include <QCloseEvent>
-#include <QHBoxLayout>
-#include <QHeaderView>
-#include <QLabel>
-#include <QLineEdit>
-#include <QMainWindow>
-#include <QMessageBox>
-#include <QProgressBar>
-#include <QPushButton>
-#include <QTableWidget>
+// self
+#include "mpgui_qt.h"
 
 // utility
 #include "fcintl.h"
-// common
+#include "shared.h"
 #include "version.h"
 
 // tools
@@ -38,7 +16,32 @@
 #include "mpdb.h"
 #include "mpgui_qt_worker.h"
 
-#include "mpgui_qt.h"
+// Qt
+#include <QAbstractItemView>
+#include <QApplication>
+#include <QByteArray>
+#include <QCloseEvent>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMainWindow>
+#include <QMessageBox>
+#include <QModelIndex>
+#include <QProgressBar>
+#include <QPushButton>
+#include <QSizePolicy>
+#include <QString>
+#include <QStringLiteral>
+#include <QTableWidget>
+#include <QUrl>
+#include <QWidget>
+#include <Qt>        // Qt::*
+#include <QtGlobal>  // qUtf8Printable
+#include <QtLogging> // qInfo, qDebug, qWarning, qCritical
+
+// std
+#include <cstdlib>
 
 struct fcmp_params fcmp = {
     QUrl::fromUserInput(QStringLiteral(MODPACK_LIST_URL)), QLatin1String(),
@@ -256,7 +259,7 @@ void mpgui::display_msg(const QString &msg)
  */
 void mpgui::display_msg_thr(const QString &msg)
 {
-  emit display_msg_thr_signal(msg);
+  display_msg_thr_signal(msg);
 }
 
 /**
@@ -273,7 +276,7 @@ void mpgui::progress(int downloaded, int max)
  */
 void mpgui::progress_thr(int downloaded, int max)
 {
-  emit progress_thr_signal(downloaded, max);
+  progress_thr_signal(downloaded, max);
 }
 
 /**
@@ -330,7 +333,7 @@ void mpgui::refresh_list_versions()
  */
 void mpgui::refresh_list_versions_thr()
 {
-  emit refresh_list_versions_thr_signal();
+  refresh_list_versions_thr_signal();
 }
 
 /**
