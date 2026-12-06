@@ -1,33 +1,14 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2020 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
-#include <fc_config.h>
-
-// ANSI
-#include <cstdlib>
-
-#ifdef FREECIV_MSWINDOWS
-#include <windows.h>
-#endif
-
-// Qt
-#include <QApplication>
-#include <QCommandLineParser>
+// self
+#include "ruledit.h"
 
 // utility
 #include "fciconv.h"
 #include "fcintl.h"
 #include "log.h"
+#include "shared.h"
 #include "version.h"
 
 // common
@@ -38,14 +19,25 @@
 #include "sernet.h"
 #include "settings.h"
 
-/* tools/shared */
-#include "tools_fc_interface.h"
-
-// ruledit
+// tools
 #include "comments.h"
 #include "ruledit_qt.h"
+#include "tools_fc_interface.h"
 
-#include "ruledit.h"
+#ifdef FREECIV_MSWINDOWS
+#include <windows.h>
+#endif
+
+// Qt
+#include <QApplication>
+#include <QCommandLineParser>
+#include <QObject>
+#include <QStringLiteral>
+#include <QWidget>
+#include <QtLogging> // qInfo, qDebug, qWarning, qCritical
+
+// std
+#include <cstdlib>
 
 static void re_parse_cmdline(const QCoreApplication &app);
 
