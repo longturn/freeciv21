@@ -1,30 +1,28 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2020 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
-// Qt
-#include <QGridLayout>
-#include <QMenu>
-#include <QToolButton>
+// self
+#include "edit_utype.h"
+
+// utility
+#include "fcintl.h"
 
 // common
+#include "tech.h"
 #include "unittype.h"
 
-// ruledit
-#include "ruledit.h"
+// tools
 #include "ruledit_qt.h"
 #include "tab_tech.h"
 
-#include "edit_utype.h"
+// Qt
+#include <QAction>
+#include <QByteArray>
+#include <QDialog>
+#include <QGridLayout>
+#include <QMenu>
+#include <QToolButton>
+#include <QVBoxLayout>
 
 /**
    Setup edit_utype object
