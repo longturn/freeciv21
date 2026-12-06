@@ -1,43 +1,25 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2022 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
-#include <fc_config.h>
+// self
+#include "ruledit_qt.h"
 
-// Qt
-#include <QApplication>
-#include <QCloseEvent>
-#include <QLabel>
-#include <QLineEdit>
-#include <QMainWindow>
-#include <QMessageBox>
-#include <QPushButton>
-#include <QStackedLayout>
-#include <QVBoxLayout>
+// #include <fc_config.h>
 
 // utility
 #include "fcintl.h"
-#include "log.h"
-#include "registry.h"
+#include "support.h"
 #include "version.h"
 
 // common
+#include "fc_types.h"
 #include "game.h"
-#include "version.h"
+#include "requirements.h"
 
 // server
 #include "ruleset.h"
 
-// ruledit
+// tools
 #include "conversion_log.h"
 #include "effect_edit.h"
 #include "req_edit.h"
@@ -56,7 +38,23 @@
 #include "tab_terrains.h"
 #include "tab_unit.h"
 
-#include "ruledit_qt.h"
+// Qt
+#include <QApplication>
+#include <QByteArray>
+#include <QCloseEvent>
+#include <QLabel>
+#include <QLayout>
+#include <QLineEdit>
+#include <QMainWindow>
+#include <QMessageBox>
+#include <QObject>
+#include <QPushButton>
+#include <QSizePolicy>
+#include <QStackedLayout>
+#include <QTabWidget>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <Qt> // Qt::*
 
 static ruledit_gui *gui;
 static conversion_log *convlog;
@@ -231,7 +229,7 @@ void ruledit_gui::launch_now()
  */
 void ruledit_gui::incoming_rec_vec_change(const requirement_vector *vec)
 {
-  emit rec_vec_may_have_changed(vec);
+  rec_vec_may_have_changed(vec);
 }
 
 /**

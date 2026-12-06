@@ -1,13 +1,20 @@
-/*
- Copyright (c) 1996-2020 Freeciv21 and Freeciv contributors. This file is
- __    __          part of Freeciv21. Freeciv21 is free software: you can
-/ \\..// \    redistribute it and/or modify it under the terms of the GNU
-  ( oo )        General Public License  as published by the Free Software
-   \__/         Foundation, either version 3 of the License,  or (at your
-                      option) any later version. You should have received
-    a copy of the GNU General Public License along with Freeciv21. If not,
-                  see https://www.gnu.org/licenses/.
- */
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
+
+// self
+#include "req_vec_fix.h"
+
+// utility
+#include "fcintl.h"
+#include "log.h"
+#include "support.h"
+
+// common
+#include "fc_types.h"
+#include "requirements.h"
+
+// tools
+#include "ruledit_qt.h"
 
 // Qt
 #include <QButtonGroup>
@@ -18,11 +25,8 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QStackedLayout>
-
-// ruledit
-#include "ruledit_qt.h"
-
-#include "req_vec_fix.h"
+#include <QWidget>
+#include <Qt> // Qt::*
 
 /**
    Mark a ruleset item in a list as having a problem.
@@ -126,7 +130,7 @@ req_vec_fix_problem::req_vec_fix_problem(
  */
 void req_vec_fix_problem::accept_solution()
 {
-  emit solution_accepted(solutions->checkedId());
+  solution_accepted(solutions->checkedId());
 }
 
 /**
@@ -303,7 +307,7 @@ void req_vec_fix::accept_applied_solutions()
   this->refresh();
 
   for (i = 0; i < item_info->num_vectors(); i++) {
-    emit rec_vec_may_have_changed(
+    rec_vec_may_have_changed(
         item_info->vector_getter()(item_info->item(), i));
   }
 }
