@@ -1,33 +1,30 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2020 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
+// self
+#include "modinst.h"
+
+// generated
 #include <fc_config.h>
 
-#include <sys/stat.h>
-
 // utility
-#include "fcintl.h"
 #include "log.h"
 #include "rand.h"
+#include "shared.h"
 #include "support.h"
 
 // common
 #include "fc_interface.h"
 
-// modinst
+// tools
+#include "download.h"
 #include "mpdb.h"
 
-#include "modinst.h"
+// Qt
+#include <QFileInfo>
+
+// std
+#include <ctime>
 
 static char main_ii_filename[500];
 static char scenario_ii_filename[500];

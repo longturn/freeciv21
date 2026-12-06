@@ -1,24 +1,20 @@
-/*__            ___                 ***************************************
-/   \          /   \          Copyright (c) 1996-2020 Freeciv21 and Freeciv
-\_   \        /  __/          contributors. This file is part of Freeciv21.
- _\   \      /  /__     Freeciv21 is free software: you can redistribute it
- \___  \____/   __/    and/or modify it under the terms of the GNU  General
-     \_       _/          Public License  as published by the Free Software
-       | @ @  \_               Foundation, either version 3 of the  License,
-       |                              or (at your option) any later version.
-     _/     /\                  You should have received  a copy of the GNU
-    /o)  (o/\ \_                General Public License along with Freeciv21.
-    \_____/ /                     If not, see https://www.gnu.org/licenses/.
-      \____/        ********************************************************/
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
-// Qt
-#include <QGridLayout>
-#include <QPushButton>
+// self
+#include "requirers_dlg.h"
 
 // utility
 #include "fcintl.h"
+#include "support.h"
 
-#include "requirers_dlg.h"
+// Qt
+#include <QAbstractButton>
+#include <QDialog>
+#include <QGridLayout>
+#include <QPushButton>
+#include <QString>
+#include <QTextEdit>
 
 /**
    Setup requirers_dlg object

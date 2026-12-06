@@ -1,44 +1,30 @@
-/*
- Copyright (c) 1996-2020 Freeciv21 and Freeciv contributors. This file is
- __    __          part of Freeciv21. Freeciv21 is free software: you can
-/ \\..// \    redistribute it and/or modify it under the terms of the GNU
-  ( oo )        General Public License  as published by the Free Software
-   \__/         Foundation, either version 3 of the License,  or (at your
-                      option) any later version. You should have received
-    a copy of the GNU General Public License along with Freeciv21. If not,
-                  see https://www.gnu.org/licenses/.
- */
-
-#include <fc_config.h>
-
-#include <QFile>
-#include <cstdlib>
-#include <cstring>
-
-// Qt
-#include <QCommandLineParser>
-#include <QGuiApplication>
-#include <QTextDocumentFragment>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Freeciv21 and Freeciv Contributors
 
 // utility
 #include "astring.h"
 #include "fciconv.h"
 #include "fcintl.h"
 #include "log.h"
-#include "registry.h"
+#include "shared.h"
 #include "support.h"
 
 // common
 #include "capstr.h"
 #include "connection.h"
+#include "extras.h"
 #include "fc_interface.h"
-#include "fc_types.h" // LINE_BREAK
+#include "fc_types.h"
 #include "game.h"
 #include "government.h"
 #include "helpdata.h"
 #include "improvement.h"
 #include "movement.h"
+#include "requirements.h"
 #include "tech.h"
+#include "terrain.h"
+#include "unit.h"
+#include "unittype.h"
 #include "version.h"
 
 // server
@@ -49,8 +35,25 @@
 #include "settings.h"
 #include "srv_main.h"
 
-/* tools/shared */
+// tools
 #include "tools_fc_interface.h"
+
+// Qt
+#include <QByteArrayAlgorithms> // qstr*
+#include <QCommandLineParser>
+#include <QFile>
+#include <QGuiApplication>
+#include <QString>
+#include <QTextDocumentFragment>
+#include <QtGlobal>  // qUtf8Printable
+#include <QtLogging> // qInfo, qDebug, qWarning, qCritical
+#include <qassert.h> // Q_UNREACHABLE
+
+// std
+#include <cmath>  // pow, ceil, sqrt
+#include <cstdio> // FILE, fprintf, fclose
+#include <cstdlib>
+#include <cstring>
 
 enum manuals {
   MANUAL_SETTINGS,
