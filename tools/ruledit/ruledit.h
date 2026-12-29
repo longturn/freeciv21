@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__RULEDIT_H
-#define FC__RULEDIT_H
-
 // Qt
 #include <QString>
 #include <QWidget>
@@ -18,5 +15,3 @@ struct ruledit_arguments {
 };
 
 extern struct ruledit_arguments reargs;
-
-#endif // FC__RULEDIT_H

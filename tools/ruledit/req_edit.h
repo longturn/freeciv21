@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__REQ_EDIT_H
-#define FC__REQ_EDIT_H
-
 // common
 #include "fc_types.h"
 #include "requirements.h"
@@ -73,5 +70,3 @@ private slots:
 protected:
   void closeEvent(QCloseEvent *event) override;
 };
-
-#endif // FC__REQ_EDIT_H

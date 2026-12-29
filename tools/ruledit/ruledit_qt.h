@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__RULEDIT_QT_H
-#define FC__RULEDIT_QT_H
-
 // common
 #include "fc_types.h"
 #include "requirements.h"
@@ -139,5 +136,3 @@ private slots:
 };
 
 void ruledit_qt_display_requirers(const char *msg, void *data);
-
-#endif // FC__RULEDIT_QT_H

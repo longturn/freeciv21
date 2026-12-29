@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__CONVERSION_LOG_H
-#define FC__CONVERSION_LOG_H
-
 // Qt
 #include <QDialog>
 #include <QTextEdit>
@@ -23,5 +20,3 @@ private:
 private slots:
   void close_now();
 };
-
-#endif // FC__CONVERSION_LOG_H

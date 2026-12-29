@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__MPGUI_QT_WORKER_H
-#define FC__MPGUI_QT_WORKER_H
-
 #include <fc_config.h>
 
 // tools
@@ -36,5 +33,3 @@ private:
   dl_msg_callback m_msg_callback;
   dl_pb_callback m_pb_callback;
 };
-
-#endif // FC__MPGUI_QT_WORKER_H
