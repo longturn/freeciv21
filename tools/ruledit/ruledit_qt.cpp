@@ -4,8 +4,6 @@
 // self
 #include "ruledit_qt.h"
 
-// #include <fc_config.h>
-
 // utility
 #include "fcintl.h"
 #include "support.h"
