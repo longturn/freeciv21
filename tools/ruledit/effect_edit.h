@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__EFFECT_EDIT_H
-#define FC__EFFECT_EDIT_H
-
 // common
 #include "fc_types.h"
 #include "requirements.h"
@@ -77,5 +74,3 @@ private slots:
 protected:
   void closeEvent(QCloseEvent *event) override;
 };
-
-#endif // FC__EFFECT_EDIT_H

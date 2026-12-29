@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__REQUIRERS_DLG_H
-#define FC__REQUIRERS_DLG_H
-
 // Qt
 #include <QDialog>
 #include <QTextEdit>
@@ -28,5 +25,3 @@ private:
 private slots:
   void close_now();
 };
-
-#endif // FC__REQUIRERS_DLG_H

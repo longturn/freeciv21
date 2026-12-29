@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__MPGUI_QT_H
-#define FC__MPGUI_QT_H
-
 // generated
 #include <fc_config.h>
 
@@ -73,5 +70,3 @@ private:
   QProgressBar *bar;
   QTableWidget *mplist_table;
 };
-
-#endif // FC__MPGUI_QT_H

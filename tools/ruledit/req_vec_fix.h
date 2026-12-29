@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__REQ_VEC_FIX_H
-#define FC__REQ_VEC_FIX_H
-
 // common
 #include "requirements.h"
 
@@ -171,5 +168,3 @@ private slots:
 
   void incoming_rec_vec_change(const requirement_vector *vec);
 };
-
-#endif // FC__REQ_VEC_FIX_H

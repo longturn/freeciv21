@@ -3,9 +3,6 @@
 
 #pragma once
 
-#ifndef FC__EDIT_UTYPE_H
-#define FC__EDIT_UTYPE_H
-
 // Qt
 #include <QAction>
 #include <QDialog>
@@ -29,5 +26,3 @@ private:
 private slots:
   void req_menu(QAction *action);
 };
-
-#endif // FC__EDIT_UTYPE_H
