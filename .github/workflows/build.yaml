@@ -216,11 +216,13 @@ jobs:
           update: true
           install: |
             git
+            python3
             mingw-w64-clang-x86_64-cmake
             mingw-w64-clang-x86_64-nsis
             mingw-w64-clang-x86_64-clang
             mingw-w64-clang-x86_64-readline
             mingw-w64-clang-x86_64-lua
+            mingw-w64-clang-x86_64-python
             mingw-w64-clang-x86_64-SDL2_mixer
             mingw-w64-clang-x86_64-qt6-base
             mingw-w64-clang-x86_64-qt6-multimedia
