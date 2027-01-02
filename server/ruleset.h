@@ -50,6 +50,7 @@ bool load_rulesets(const char *restore, const char *alt, bool compat_mode,
                    rs_conversion_logger logger, bool act, bool buffer_script,
                    bool load_luadata);
 bool reload_rulesets_settings();
+void send_ruleset_control(struct conn_list *dest);
 void send_rulesets(struct conn_list *dest);
 
 void rulesets_deinit();
