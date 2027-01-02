@@ -4190,7 +4190,7 @@ static bool load_ruleset_governments(struct section_file *file,
    receiving this packet and then re-initializes as it receives the
    individual ruleset packets.  See packhand.c.
  */
-static void send_ruleset_control(struct conn_list *dest)
+void send_ruleset_control(struct conn_list *dest)
 {
   int desc_left = game.control.desc_length;
   int idx = 0;
@@ -4207,15 +4207,10 @@ static void send_ruleset_control(struct conn_list *dest)
 
   while (desc_left > 0) {
     struct packet_ruleset_description_part part;
-    int this_len = desc_left;
+    const int this_len = MIN(desc_left, MAX_LEN_CONTENT - 1);
 
-    if (this_len > MAX_LEN_CONTENT - 21) {
-      this_len = MAX_LEN_CONTENT - 1;
-    }
-
+    memcpy(part.text, &game.ruleset_description[idx], this_len);
     part.text[this_len] = '\0';
-
-    qstrncpy(part.text, &game.ruleset_description[idx], this_len);
     idx += this_len;
     desc_left -= this_len;
 
