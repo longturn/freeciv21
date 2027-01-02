@@ -11,3 +11,7 @@ target_link_libraries(test_server_cli PRIVATE Qt6::Test)
 add_test(NAME test_server_cli
          COMMAND test_server_cli
          WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+
+add_executable(test_server_report report.cpp)
+target_link_libraries(test_server_report PRIVATE server Qt6::Test)
+add_test(NAME test_server_report COMMAND test_server_report)
