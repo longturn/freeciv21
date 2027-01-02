@@ -96,8 +96,11 @@ function classPackage:preamble ()
  output('*/\n\n')
 
  output('#include "tolua.h"\n\n')
-	output('#ifndef __cplusplus\n')
-	output('#include <stdlib.h>\n')
+ output('#include "lauxlib.h" // NOLINT(misc-include-cleaner)\n')
+ output('#include "lua.h"\n')
+ output('#include "luaconf.h"\n\n')
+ 	output('#ifndef __cplusplus\n')
+	output('#include <stdlib.h> // NOLINT(misc-include-cleaner)\n')
 	output('#endif\n')
 	output('#ifdef __cplusplus\n')
  output('extern "C" int tolua_bnd_takeownership (lua_State* L); // from tolua_map.c\n')
@@ -109,7 +112,8 @@ function classPackage:preamble ()
  if not flags.h then
   output('/* Exported function */')
   output('TOLUA_API int  tolua_'..self.name..'_open (lua_State* tolua_S);')
-  output('LUALIB_API int  luaopen_'..self.name..' (lua_State* tolua_S);')
+  output('LUALIB_API int  luaopen_'..self.name..
+       ' (lua_State* tolua_S); // NOLINT(misc-include-cleaner)')
   output('\n')
  end
 
