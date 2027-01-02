@@ -20,6 +20,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h> // IWYU pragma: keep -- compile fails without
 
 #ifndef LUA_SOURCE
 int tolua_tolua_open(lua_State *L);
