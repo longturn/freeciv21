@@ -59,6 +59,7 @@ result
 # IDE files
 .cache
 .clangd
+.copilot
 .kdev4
 *.kdev4
 .vs
@@ -66,3 +67,7 @@ result
 
 # In case someone runs Doxygen
 /doc/doxygen
+
+# AI Agent files
+AGENTS.md
+docs/agents
